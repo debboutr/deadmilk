@@ -1,0 +1,19 @@
+{
+	email debboutr@gmail.com
+}
+
+deadmilkfarms.com {
+	encode gzip
+
+	handle_path /static/* {
+		root * /django-static
+		file_server
+	}
+
+	handle_path /media/* {
+		root * /django-media
+		file_server
+	}
+
+	reverse_proxy deadmilk:5000
+}

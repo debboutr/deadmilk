@@ -7,11 +7,30 @@ services:
     restart: always
     volumes:
       - ./db.sqlite3:/app/db.sqlite3
-      - static-data:/vol/static
-      - media-data:/vol/media
+      - deadmilk-static:/vol/static
+      - deadmilk-media:/vol/media
     environment:
       DJANGO_CSRF_TRUSTED_ORIGINS: 'http://localhost:5000'
 
+  caddy:
+    image: caddy:2.11.9-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./conf:/etc/caddy
+      - caddy_data:/data
+      - caddy_config:/config
+      - deadmilk-static:/django-static
+      - deadmilk-media:/django-media
+
 volumes:
-  media-data:
-  static-data:
+  deadmilk-media:
+    name: deadmilk-media
+  deadmilk-static:
+    name: deadmilk-static
+  caddy_data:
+  caddy_config:
