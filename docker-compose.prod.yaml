@@ -11,21 +11,8 @@ services:
       - deadmilk-media:/vol/media
     environment:
       DJANGO_CSRF_TRUSTED_ORIGINS: 'http://localhost:5000'
-
-  caddy:
-    image: caddy:2.11.9-alpine
-    container_name: caddy-deadmilk
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    volumes:
-      - ./conf:/etc/caddy
-      - caddy_data:/data
-      - caddy_config:/config
-      - deadmilk-static:/django-static
-      - deadmilk-media:/django-media
+    networks:
+      - caddy_network
 
 volumes:
   deadmilk-media:
@@ -34,5 +21,7 @@ volumes:
   deadmilk-static:
     name: deadmilk-static
     external: true
-  caddy_data:
-  caddy_config:
+
+networks:
+  caddy_network:
+    external: true
