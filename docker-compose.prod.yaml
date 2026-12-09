@@ -14,7 +14,7 @@ services:
 
   caddy:
     image: caddy:2.11.9-alpine
-    container_name: caddy
+    container_name: caddy-deadmilk
     restart: unless-stopped
     ports:
       - "80:80"
@@ -30,7 +30,9 @@ services:
 volumes:
   deadmilk-media:
     name: deadmilk-media
+    external: true
   deadmilk-static:
     name: deadmilk-static
+    external: true
   caddy_data:
   caddy_config:
